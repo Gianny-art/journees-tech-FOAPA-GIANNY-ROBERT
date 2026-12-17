@@ -114,8 +114,9 @@ main {
 }
 
 .event-meta {
-  display: flex;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
@@ -366,20 +367,20 @@ main {
 
 @media (max-width: 800px) {
   .header-inner {
-    min-height: 70px;
-  }
-
-  .brand strong {
-    display: none;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 16px;
+    padding-block: 16px;
   }
 
   .menu {
-    gap: 14px;
-    font-size: 0.75rem;
-  }
-
-  .menu a:nth-child(3) {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, auto));
+    justify-content: center;
+    gap: 8px 20px;
+    font-size: 0.82rem;
   }
 
   .hero {
@@ -388,11 +389,6 @@ main {
 
   .hero h1 {
     font-size: clamp(2.8rem, 13vw, 4.5rem);
-  }
-
-  .event-meta {
-    flex-wrap: wrap;
-    gap: 18px 28px;
   }
 
   .stats {
@@ -429,20 +425,23 @@ main {
   }
 
   .header-inner {
-    align-items: center;
-  }
-
-  .brand {
-    min-width: 58px;
+    width: min(100% - 28px, 1120px);
   }
 
   .menu {
-    gap: 10px;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+    font-size: 0.78rem;
   }
 
-  .menu a:nth-child(2),
-  .menu a:nth-child(3) {
-    display: none;
+  .menu a {
+    text-align: center;
+  }
+
+  .event-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
   }
 
   .hero {
